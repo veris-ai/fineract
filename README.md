@@ -432,3 +432,24 @@ PLATFORM API
 Fineract does not provide a UI, but provides an API. Running Fineract locally, the Swagger documentation can be accessed under `https://localhost:8443/fineract-provider/swagger-ui/index.html`. A live version can be accessed via [this Sandbox](https://sandbox.mifos.community/fineract-provider/swagger-ui/index.html) (not hosted by us).
 
 Apache Fineract supports client code generation using [Swagger Codegen](https://github.com/swagger-api/swagger-codegen) based on the [OpenAPI Specification](https://swagger.io/specification/). For more instructions on how to generate client code, check [this section](https://fineract.apache.org/docs/develop/#_generate_api_client) of the Fineract documentation. [This video](https://www.youtube.com/watch?v=FlVd-0YAo6c) documents the use of the Swagger-UI.
+
+
+VERIS SYNTHETIC AGENT RUNTIME
+=============================
+
+This fork includes a revision-attested, digest-pinned Fineract/PostgreSQL
+runtime for synthetic investigation-agent evaluations. It binds Fineract to
+loopback, does not expose PostgreSQL to the host, supports clean per-run reset,
+and verifies the running image's Git revision through Actuator before use.
+
+The evaluated agent acts as a read-only fraud analyst. It authenticates to the
+real Fineract REST API, chooses its own investigation sequence, and never gets
+direct PostgreSQL access. Synthetic scenario setup and database attestation are
+operator-only operations outside the agent transcript. Credit-card facts that
+Fineract does not model natively are stored through its supported client
+datatable extension API; native clients and future account families continue
+to use their ordinary Fineract resources.
+
+See [VERIS_AGENT_ENVIRONMENT.md](VERIS_AGENT_ENVIRONMENT.md) for the Docker CLI
+and Compose workflows, persistence attestation, isolation contract, and trust
+boundary.

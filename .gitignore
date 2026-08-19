@@ -8,6 +8,7 @@
 .gradle
 build
 *.iml
+.veris-runtime/
 *.ipr
 *.iws
 *.swp

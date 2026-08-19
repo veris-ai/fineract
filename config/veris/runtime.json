@@ -1,0 +1,16 @@
+{
+  "_license": "Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements. See the NOTICE file distributed with this work for additional information regarding copyright ownership. The ASF licenses this file to you under the Apache License, Version 2.0.",
+  "schema_version": "veris.fineract-runtime/v1",
+  "source_repository": "https://github.com/veris-ai/fineract",
+  "upstream_repository": "https://github.com/apache/fineract",
+  "source_branch": "develop",
+  "source_commit": "836495e154c960eef4f9e52a627bfebf74442d49",
+  "fineract_image": "apache/fineract@sha256:5b880dd58e295a463aaa60f027224380aa45be5336e3553ae47fb60db6eff7fb",
+  "postgres_image": "postgres@sha256:7e32e9833a6fb1c92c32552794cb6ed569d51b445a54907d35fc112ef39684db",
+  "container_port": 8443,
+  "default_host_port": 18443,
+  "health_path": "/fineract-provider/actuator/health",
+  "info_path": "/fineract-provider/actuator/info",
+  "api_path": "/fineract-provider/api",
+  "tenant_id": "default"
+}
